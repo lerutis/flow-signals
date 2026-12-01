@@ -1,0 +1,50 @@
+name: Flow-signaler
+
+on:
+  schedule:
+    # Var 15:e minut under USA-börsens öppettider (15:30–22:00 svensk tid), vardagar.
+    # Udda minuter (:07/:22/:37/:52) minskar risken för förseningar vid heltimmar.
+    - cron: "37,52 15 * * 1-5"
+      timezone: "Europe/Stockholm"
+    - cron: "7,22,37,52 16-21 * * 1-5"
+      timezone: "Europe/Stockholm"
+    - cron: "7 22 * * 1-5"
+      timezone: "Europe/Stockholm"
+  workflow_dispatch: {}   # gör att du kan köra manuellt via Actions-fliken
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flow-signals
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kör agenten
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python agent.py
+
+      - name: Spara signaler
+        run: |
+          git config user.name "flow-signals-bot"
+          git config user.email "flow-signals-bot@users.noreply.github.com"
+          git add docs/signals.json data/state.json
+          if git diff --cached --quiet; then
+            echo "Inga ändringar."
+          else
+            git commit -m "Signaler $(TZ=Europe/Stockholm date '+%Y-%m-%d %H:%M')"
+            git push
+          fi
