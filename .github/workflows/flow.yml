@@ -66,5 +66,6 @@ jobs:
             echo "Inga ändringar."
           else
             git commit -m "Signaler $(TZ=Europe/Stockholm date '+%Y-%m-%d %H:%M')"
-            git push
+            # StorErik kan ha pushat docs/subscriber.json under tiden – hämta in det först
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           fi
