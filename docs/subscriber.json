@@ -1,4 +1,27 @@
 {
-  "updated_at": null,
-  "signals": []
+  "updated_at": "2026-12-01T18:08:42+00:00",
+  "signals": [
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "AMZN",
+      "bias": "neutral",
+      "line1": "Någon satsade 1,6 miljoner dollar på AMZN dagen före Amazons stora AI-nyhet idag.",
+      "line2": "Mycket av satsningen verkar redan såld. Nyheten är ute och aktien bara +1 % – luften kan vara ute.",
+      "post_id": "2127824660238622960",
+      "post_url": "https://x.com/FL0WG0D/status/2127824660238622960",
+      "posted_at": "2026-12-01T17:58:26.000Z"
+    },
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "GOOG",
+      "bias": "uppåt",
+      "line1": "GOOG har stigit från 291 till 297 – nära Flow Gods mål på 300 före onsdag.",
+      "line2": "300 är kartans starkaste magnet. Över 290 ser det bra ut, under 287,5 bryts bilden.",
+      "post_id": "2127823506242990117",
+      "post_url": "https://x.com/FL0WG0D/status/2127823506242990117",
+      "posted_at": "2026-12-01T17:53:51.000Z"
+    }
+  ]
 }
