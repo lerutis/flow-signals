@@ -2,14 +2,9 @@ name: Flow-signaler
 
 on:
   schedule:
-    # Var 15:e minut under USA-börsens öppettider (15:30–22:00 svensk tid), vardagar.
-    # Udda minuter (:07/:22/:37/:52) minskar risken för förseningar vid heltimmar.
-    - cron: "37,52 15 * * 1-5"
-      timezone: "Europe/Stockholm"
-    - cron: "7,22,37,52 16-21 * * 1-5"
-      timezone: "Europe/Stockholm"
-    - cron: "7 22 * * 1-5"
-      timezone: "Europe/Stockholm"
+    # UTC. Täcker USA-börsen (15:30–22:00 svensk tid) både vinter- och sommartid.
+    # Udda minuter minskar risken för förseningar vid heltimmar.
+    - cron: "7,22,37,52 13-21 * * 1-5"
   workflow_dispatch:      # gör att du kan köra manuellt via Actions-fliken
     inputs:
       test:
