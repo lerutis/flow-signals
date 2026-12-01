@@ -220,7 +220,13 @@ def notify(signal: dict) -> None:
 def test_mode() -> int:
     """Analyserar de 3 senaste orderinläggen och skriver ut bedömningen. Sparar ingenting."""
     state = load_json(STATE_FILE, {})
-    posts = [p for p in fetch_new_posts(get_user_id(state), None) if p["images"]]
+    all_posts = fetch_new_posts(get_user_id(state), None)
+    log("Hämtade inlägg (nyast först):")
+    for p in reversed(all_posts):
+        log(f"  {p['created_at']} bilder={len(p['images'])} {p['text'][:70]!r}")
+    if os.environ.get("TEST_LIST_ONLY") == "1":
+        return 0
+    posts = [p for p in all_posts if p["images"]]
     for post in list(reversed(posts))[:3]:
         verdict = analyze(post)
         log(f"TEST {post['url']}\n    text: {post['text'][:80]!r}\n    bedömning: {json.dumps(verdict, ensure_ascii=False)}")

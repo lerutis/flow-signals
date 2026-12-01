@@ -16,6 +16,10 @@ on:
         description: "Testläge: analysera de 3 senaste orderinläggen utan att spara"
         type: boolean
         default: false
+      list_only:
+        description: "Testläge: lista bara hämtade inlägg (ingen Claude-analys)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,6 +45,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TEST_MODE: ${{ inputs.test && '1' || '' }}
+          TEST_LIST_ONLY: ${{ inputs.list_only && '1' || '' }}
         run: python agent.py
 
       - name: Spara signaler
