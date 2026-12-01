@@ -51,6 +51,11 @@
   .verdict.flat { background: var(--panel); } .verdict.flat .vt { color: var(--muted); }
   .l1 { font-weight: 500; }
   .bubble.heat { border-left-color: var(--accent); }
+  .msg.new .bubble { animation: glow 2.5s ease-out 3; }
+  .msg.new .avatar::after { content: "NY"; position: absolute; font-size: 9px; font-weight: 800;
+    background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 4px; transform: translate(14px, -14px); }
+  .avatar { position: relative; }
+  @keyframes glow { 0% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
   .levels { margin-top: 8px; display: grid; gap: 3px; }
   .lvl { display: grid; grid-template-columns: 22px 66px 1fr; align-items: baseline; font-size: 14px; }
   .lvl .lb { color: var(--muted); font-size: 12.5px; }
@@ -68,7 +73,7 @@
   <div class="sub">Automatisk analys av @FL0WG0D · <b>ej köpråd</b> · <span id="status">laddar…</span></div>
 </header>
 <main id="feed"></main>
-<p class="legend">🚩 misstänkt · 🟡 bevaka · 🗺️ heatmap-nivåer · uppdateras automatiskt var 15:e minut 15:30–22:00 (vardagar)</p>
+<p class="legend">🚩 misstänkt · 🟡 bevaka · 🗺️ heatmap-nivåer · agenten kollar X var 15:e minut 15:30–22:00 (vardagar) · sidan uppdateras själv</p>
 
 <script>
 const TZ = "Europe/Stockholm";
@@ -194,19 +199,34 @@ function renderHeatmap(s, when) {
   return msg;
 }
 
+let knownIds = null;      // id:n vi redan visat – används för att markera nya signaler
+let unseen = 0;
+
 async function load() {
   try {
     const r = await fetch(`signals.json?t=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
-    render(await r.json());
+    const data = await r.json();
+    const ids = (data.signals || []).map(s => s.post_id + ":" + s.ticker);
+    const fresh = knownIds ? ids.filter(id => !knownIds.has(id)) : [];
+    knownIds = new Set(ids);
+    render(data);
+    if (fresh.length) {
+      // markera nya kort och visa antal i fliktiteln tills man tittar
+      document.querySelectorAll(".msg").forEach((m, i) => { if (fresh.includes(ids[i])) m.classList.add("new"); });
+      if (document.hidden) { unseen += fresh.length; document.title = `(${unseen}) Flow-signaler`; }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   } catch (e) {
     const feed = document.getElementById("feed");
     feed.replaceChildren(el("p", "err", "Kunde inte läsa signalerna just nu. Försöker igen om en stund."));
   }
 }
 load();
-setInterval(load, 5 * 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+setInterval(load, 60 * 1000);   // kollar efter ny data varje minut
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { unseen = 0; document.title = "Flow-signaler · Money Never Sleeps"; load(); }
+});
 </script>
 </body>
 </html>
