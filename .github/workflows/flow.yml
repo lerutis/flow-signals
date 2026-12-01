@@ -1,4 +1,5 @@
 name: Flow-signaler
+# Schemat aktiverat av Erik
 
 on:
   schedule:
