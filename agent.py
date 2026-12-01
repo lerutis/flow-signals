@@ -69,10 +69,21 @@ Använd även Flow Gods egen text. Varje nivå MÅSTE ha en roll – skriv aldri
 Sätt även "bias": "uppåt" | "nedåt" | "neutral" för vilket håll kartan lutar.
 Om "Tidigare heatmap-nivåer" anges nedan och nivåerna i stort sett är desamma: sätt "new_levels": false.
 
+## C) KOMMENTAR – Flow Gods egen text, ett svar eller ett citat av ett inlägg
+Ofta kommenterar han marknaden eller ett tidigare inlägg ("740 king now", "SPX måste hålla 7400", "den här går", "stoppad ut"). Du får då även texten i inlägget han svarar på eller citerar, och en lista över de senaste signalerna som sammanhang.
+Använd kind = "comment" BARA om texten säger något om åt vilket håll en aktie/ett index kan gå, en viktig nivå, eller om en tidigare signal har fungerat eller inte. Memes, skämt, reklam, tack-svar och nyheter utan egen åsikt = "other".
+Om ett inlägg har både en order-/heatmapbild och en tydlig kommentar: välj order/heatmap och väv in kommentaren i line2/scenario.
+
 ## Svar
 Svara ENDAST med ett JSON-objekt, utan annan text:
 {
-  "kind": "order" | "heatmap" | "other",
+  "kind": "order" | "heatmap" | "comment" | "other",
+  "comment": {                     // bara om kind = comment
+    "ticker": "SPY",
+    "bias": "uppåt" | "nedåt" | "neutral",
+    "line1": "Vad han menar, i vardagsspråk. Ex: 'Flow God tror SPY kan gå mot 740 – om SPX klarar 7400.'",
+    "line2": "Vad man ska titta efter. Ex: 'Bryter SPX över 7400 är vägen öppen uppåt, annars fastnar den.'"
+  },
   "order": {                       // bara om kind = order
     "level": "flag" | "watch" | "noise",
     "ticker": "CBRS", "direction": "up" | "down",
@@ -181,25 +192,56 @@ def large_image(url: str) -> str:
     return url
 
 
+TWEET_FIELDS = "created_at,attachments,text,referenced_tweets,in_reply_to_user_id"
+EXPANSIONS = "attachments.media_keys,referenced_tweets.id,referenced_tweets.id.attachments.media_keys"
+MEDIA_FIELDS = "url,type,preview_image_url"
+
+
 def _to_posts(data: dict) -> list[dict]:
-    media = {m["media_key"]: m for m in data.get("includes", {}).get("media", [])}
-    posts = []
-    for t in data.get("data", []):
-        images = []
+    """Gör om X-svaret till enkla poster. Tar med texten i inlägg som Flow God svarar på eller citerar."""
+    inc = data.get("includes", {})
+    media = {m["media_key"]: m for m in inc.get("media", [])}
+    refs = {t["id"]: t for t in inc.get("tweets", [])}
+
+    def imgs(t):
+        out = []
         for key in t.get("attachments", {}).get("media_keys", []):
             m = media.get(key, {})
             url = m.get("url") or m.get("preview_image_url")
             if m.get("type") == "photo" and url:
-                images.append(large_image(url))
-        posts.append({"id": t["id"], "text": t.get("text", ""), "created_at": t["created_at"],
-                      "images": images, "url": f"https://x.com/{X_USERNAME}/status/{t['id']}"})
+                out.append(large_image(url))
+        return out
+
+    posts = []
+    for t in data.get("data", []):
+        context, kind = [], "post"
+        for r in t.get("referenced_tweets", []):
+            if r.get("type") == "retweeted":
+                kind = "retweet"
+                continue
+            kind = "reply" if r.get("type") == "replied_to" else "quote"
+            ref = refs.get(r.get("id"))
+            if ref:
+                context.append({"relation": "svarar på" if kind == "reply" else "citerar",
+                                "text": ref.get("text", ""), "images": imgs(ref)[:1]})
+        if kind == "retweet":
+            continue
+        posts.append({
+            "id": t["id"],
+            "text": t.get("text", ""),
+            "created_at": t["created_at"],
+            "images": imgs(t),
+            "kind": kind,
+            "context": context,
+            "url": f"https://x.com/{X_USERNAME}/status/{t['id']}",
+        })
     posts.sort(key=lambda p: int(p["id"]))  # äldst först
     return posts
 
 
 def fetch_posts_by_id(ids: list[str]) -> list[dict]:
-    data = x_get("tweets", {"ids": ",".join(ids), "tweet.fields": "created_at,attachments,text",
-                            "expansions": "attachments.media_keys", "media.fields": "url,type,preview_image_url"})
+    data = x_get("tweets", {"ids": ",".join(ids), "tweet.fields": TWEET_FIELDS,
+                            "expansions": EXPANSIONS, "media.fields": MEDIA_FIELDS})
     for err in data.get("errors", []):
         log(f"  X-fel för {err.get('value') or err.get('resource_id')}: {err.get('title')} – {err.get('detail')}")
     return _to_posts(data)
@@ -207,33 +249,23 @@ def fetch_posts_by_id(ids: list[str]) -> list[dict]:
 
 def fetch_new_posts(user_id: str, since_id: str | None) -> list[dict]:
     params = {
-        "max_results": 20,
-        "exclude": "retweets,replies",
-        "tweet.fields": "created_at,attachments,text",
-        "expansions": "attachments.media_keys",
-        "media.fields": "url,type,preview_image_url",
+        "max_results": 30,
+        "exclude": "retweets",          # svar och citat tas med – där kommenterar han ofta riktningen
+        "tweet.fields": TWEET_FIELDS,
+        "expansions": EXPANSIONS,
+        "media.fields": MEDIA_FIELDS,
     }
     if since_id:
         params["since_id"] = since_id
-    data = x_get(f"users/{user_id}/tweets", params)
-    media = {m["media_key"]: m for m in data.get("includes", {}).get("media", [])}
-    posts = []
-    for t in data.get("data", []):
-        images = []
-        for key in t.get("attachments", {}).get("media_keys", []):
-            m = media.get(key, {})
-            url = m.get("url") or m.get("preview_image_url")
-            if m.get("type") == "photo" and url:
-                images.append(large_image(url))
-        posts.append({
-            "id": t["id"],
-            "text": t.get("text", ""),
-            "created_at": t["created_at"],
-            "images": images,
-            "url": f"https://x.com/{X_USERNAME}/status/{t['id']}",
-        })
-    posts.sort(key=lambda p: int(p["id"]))  # äldst först
-    return posts
+    return _to_posts(x_get(f"users/{user_id}/tweets", params))
+
+
+def worth_analyzing(post: dict) -> bool:
+    """Bilder analyseras alltid. Rena textinlägg bara om de innehåller något mer än länkar/emojis."""
+    if post["images"]:
+        return True
+    words = re.sub(r"https?://\S+|@\w+", " ", post["text"])
+    return len(re.findall(r"[A-Za-z0-9$]{2,}", words)) >= 3
 
 
 # ---------------------------------------------------------------- Claude
@@ -252,9 +284,31 @@ def previous_levels_text(signals: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def analyze(post: dict, prev_levels: str = "") -> dict:
-    content: list[dict] = [{"type": "image", "source": {"type": "url", "url": u}} for u in post["images"][:3]]
+def recent_signals_text(signals: list[dict], limit: int = 12) -> str:
+    """Kort lista över de senaste signalerna – sammanhang när Flow God kommenterar."""
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
+    lines = []
+    for s in signals:
+        if datetime.fromisoformat(s["posted_at"].replace("Z", "+00:00")) < cutoff:
+            continue
+        what = {"order": f"order {'uppåt' if s.get('direction') != 'down' else 'nedåt'}",
+                "heatmap": f"heatmap ({s.get('bias', 'neutral')})", "comment": f"kommentar ({s.get('bias', 'neutral')})"}
+        lines.append(f"- {s['ticker']}: {what.get(s.get('type', 'order'), 'signal')} – {s.get('line1') or s.get('scenario', '')}")
+        if len(lines) >= limit:
+            break
+    return "\n".join(lines)
+
+
+def analyze(post: dict, prev_levels: str = "", recent: str = "") -> list[dict]:
+    images = list(post["images"][:3])
+    for c in post.get("context", []):          # bild i inlägget han svarar på/citerar
+        images += c.get("images", [])[:1]
+    content: list[dict] = [{"type": "image", "source": {"type": "url", "url": u}} for u in images[:4]]
     text = f"Inläggets text:\n{post['text']}\n\nPublicerat: {post['created_at']}"
+    for c in post.get("context", []):
+        text += f"\n\nFlow God {c['relation']} detta inlägg:\n{c['text']}"
+    if recent:
+        text += f"\n\nSenaste signalerna (sammanhang):\n{recent}"
     if prev_levels:
         text += f"\n\nTidigare heatmap-nivåer (senaste 24 h):\n{prev_levels}"
     content.append({"type": "text", "text": text})
@@ -330,6 +384,20 @@ def parse_response(text: str) -> list[dict]:
             "vol_oi": _num(o.get("vol_oi")),
         }]
 
+    if kind == "comment":
+        c = v.get("comment") or {}
+        ticker = _ticker(c.get("ticker"))
+        line1 = _clean(c.get("line1"))
+        if not ticker or not line1:
+            return []
+        return [{
+            "type": "comment",
+            "ticker": ticker,
+            "bias": c.get("bias") if c.get("bias") in ("uppåt", "nedåt", "neutral") else "neutral",
+            "line1": line1,
+            "line2": _clean(c.get("line2")),
+        }]
+
     if kind == "heatmap":
         result, seen = [], set()
         for h in (v.get("heatmaps") or [])[:6]:
@@ -367,6 +435,10 @@ def notify(signal: dict) -> None:
     if signal["type"] == "heatmap":
         title = f"🗺️ {signal['ticker']} heatmap ({signal['horizon']})"
         body = signal["scenario"] or "Nya nivåer."
+    elif signal["type"] == "comment":
+        arrow = {"uppåt": "⬆️", "nedåt": "⬇️"}.get(signal["bias"], "↔️")
+        title = f"💬 {signal['ticker']} {arrow} Flow God kommenterar"
+        body = f"{signal['line1']}\n{signal['line2']}"
     else:
         emoji = "🚩" if signal["level"] == "flag" else "🟡"
         arrow = "⬆️" if signal["direction"] == "up" else "⬇️"
@@ -386,7 +458,7 @@ def notify(signal: dict) -> None:
 
 # ---------------------------------------------------------------- körlägen
 def test_mode() -> int:
-    """Listar hämtade inlägg och analyserar de 3 senaste med bild. Sparar ingenting."""
+    """Listar hämtade inlägg och analyserar de senaste (bilder och kommentarer). Sparar ingenting."""
     state = load_json(STATE_FILE, {})
     signals = load_json(SIGNALS_FILE, {"signals": []})
     log(f"Inloggning: {'ditt konto (OAuth 1.0a)' if use_user_auth() else 'app (Bearer, bara publika inlägg)'}")
@@ -394,12 +466,13 @@ def test_mode() -> int:
     all_posts = fetch_posts_by_id(ids) if ids else fetch_new_posts(get_user_id(state), None)
     log("Hämtade inlägg (nyast först):")
     for p in reversed(all_posts):
-        log(f"  {p['created_at']} bilder={len(p['images'])} {p['text'][:70]!r}")
+        log(f"  {p['created_at']} {p.get('kind', 'post'):5} bilder={len(p['images'])} {p['text'][:70]!r}")
     if os.environ.get("TEST_LIST_ONLY") == "1":
         return 0
     prev = previous_levels_text(signals["signals"])
-    for post in [p for p in reversed(all_posts) if p["images"]][:3]:
-        result = analyze(post, prev)
+    recent = recent_signals_text(signals["signals"])
+    for post in [p for p in reversed(all_posts) if worth_analyzing(p)][:int(os.environ.get("TEST_COUNT", "5"))]:
+        result = analyze(post, prev, recent)
         log(f"TEST {post['url']}\n    text: {post['text'][:80]!r}\n    resultat: {json.dumps(result, ensure_ascii=False)}")
     log("Testläge klart – inget sparat.")
     return 0
@@ -426,11 +499,11 @@ def main() -> int:
     new_signals: list[dict] = []
     heatmap_tickers_this_run: set[str] = set()
     for post in posts_to_check:
-        if not post["images"] or post["id"] in known:
+        if post["id"] in known or not worth_analyzing(post):
             continue
-        prev = previous_levels_text(list(reversed(new_signals)) + signals["signals"])
+        so_far = list(reversed(new_signals)) + signals["signals"]
         try:
-            results = analyze(post, prev)
+            results = analyze(post, previous_levels_text(so_far), recent_signals_text(so_far))
         except Exception as e:
             log(f"Analys misslyckades för {post['id']}: {e}")
             continue

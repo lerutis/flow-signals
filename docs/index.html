@@ -52,6 +52,7 @@
   .verdict.flat { background: var(--panel); } .verdict.flat .vt { color: var(--muted); }
   .l1 { font-weight: 500; }
   .bubble.heat { border-left-color: var(--accent); }
+  .bubble.comment { border-left-color: #9a7bff; }
   .msg.new .bubble { animation: glow 2.5s ease-out 3; }
   .msg.new .avatar::after { content: "NY"; position: absolute; font-size: 9px; font-weight: 800;
     background: var(--accent); color: #fff; border-radius: 6px; padding: 1px 4px; transform: translate(14px, -14px); }
@@ -74,7 +75,7 @@
   <div class="sub">Automatisk analys av @FL0WG0D · <b>ej köpråd</b> · <span id="status">laddar…</span></div>
 </header>
 <main id="feed"></main>
-<p class="legend">🚩 misstänkt · 🟡 bevaka · 🗺️ heatmap-nivåer · agenten kollar X var 15:e minut 15:30–22:00 (vardagar) · sidan uppdateras själv</p>
+<p class="legend">🚩 misstänkt · 🟡 bevaka · 🗺️ heatmap-nivåer · 💬 Flow Gods kommentarer ·agenten kollar X var 15:e minut 15:30–22:00 (vardagar) · sidan uppdateras själv</p>
 
 <script>
 const TZ = "Europe/Stockholm";
@@ -114,6 +115,7 @@ function render(data) {
       lastDay = day;
     }
     if (s.type === "heatmap") { feed.append(renderHeatmap(s, when)); continue; }
+    if (s.type === "comment") { feed.append(renderComment(s, when)); continue; }
     const isFlag = s.level === "flag";
     const msg = el("div", "msg");
     msg.append(el("div", "avatar", isFlag ? "🚩" : "🟡"));
@@ -161,6 +163,31 @@ function verdict(cls, title, sub) {
 }
 
 function lv(xs) { return (Array.isArray(xs) ? xs : []).filter(x => typeof x === "number").join(" · "); }
+
+function postLink(s) {
+  if (typeof s.post_url !== "string" || !s.post_url.startsWith("https://x.com/")) return null;
+  const a = el("a", null, "Originalinlägg ↗"); a.href = s.post_url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  return a;
+}
+
+function renderComment(s, when) {
+  const msg = el("div", "msg");
+  msg.append(el("div", "avatar", "💬"));
+  const b = el("div", "bubble comment");
+  const head = el("div", "head");
+  head.append(el("span", "ticker", s.ticker), el("span", "pill", "Flow God kommenterar"));
+  if (s.source === "subscriber") head.append(el("span", "pill sub", "🔒 prenumerant"));
+  head.append(el("span", "time", fmtTime.format(when)));
+  b.append(head);
+  const bias = s.bias === "uppåt" ? ["up", "⬆ HAN LUTAR UPPÅT"] : s.bias === "nedåt" ? ["down", "⬇ HAN LUTAR NEDÅT"] : ["flat", "↔ NEUTRAL / AVVAKTANDE"];
+  b.append(verdict(bias[0], bias[1], ""));
+  b.append(el("div", "l1", s.line1));
+  if (s.line2) b.append(el("div", "l2", s.line2));
+  const meta = el("div", "meta"); const a = postLink(s); if (a) meta.append(a);
+  b.append(meta);
+  msg.append(b);
+  return msg;
+}
 
 function renderHeatmap(s, when) {
   const msg = el("div", "msg");
