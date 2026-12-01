@@ -43,6 +43,13 @@
   .l1 { margin-top: 6px; } .l2 { color: var(--muted); margin-top: 2px; }
   .meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); }
   .meta a { color: var(--accent); text-decoration: none; }
+  .bubble.heat { border-left-color: var(--accent); }
+  .levels { margin-top: 8px; display: grid; gap: 3px; }
+  .lvl { display: grid; grid-template-columns: 22px 66px 1fr; align-items: baseline; font-size: 14px; }
+  .lvl .lb { color: var(--muted); font-size: 12.5px; }
+  .lvl .vl { font-variant-numeric: tabular-nums; }
+  .lvl.trap .vl { font-size: 13px; }
+  .scen { margin-top: 8px; padding: 7px 10px; background: var(--panel); border-radius: 10px; font-size: 13.5px; }
   .empty { text-align: center; color: var(--muted); margin-top: 60px; }
   .legend { color: var(--muted); font-size: 12px; text-align: center; margin: 24px 0 0; }
   .err { color: var(--flag); text-align: center; margin-top: 30px; }
@@ -54,7 +61,7 @@
   <div class="sub">Automatisk analys av @FL0WG0D · <b>ej köpråd</b> · <span id="status">laddar…</span></div>
 </header>
 <main id="feed"></main>
-<p class="legend">🚩 misstänkt · 🟡 bevaka · uppdateras automatiskt var 15:e minut 15:30–22:00 (vardagar)</p>
+<p class="legend">🚩 misstänkt · 🟡 bevaka · 🗺️ heatmap-nivåer · uppdateras automatiskt var 15:e minut 15:30–22:00 (vardagar)</p>
 
 <script>
 const TZ = "Europe/Stockholm";
@@ -93,6 +100,7 @@ function render(data) {
       const d = el("div", "day"); d.append(el("span", null, day)); feed.append(d);
       lastDay = day;
     }
+    if (s.type === "heatmap") { feed.append(renderHeatmap(s, when)); continue; }
     const isFlag = s.level === "flag";
     const msg = el("div", "msg");
     msg.append(el("div", "avatar", isFlag ? "🚩" : "🟡"));
@@ -116,6 +124,45 @@ function render(data) {
     msg.append(b);
     feed.append(msg);
   }
+}
+
+function lv(xs) { return (Array.isArray(xs) ? xs : []).filter(x => typeof x === "number").join(" · "); }
+
+function renderHeatmap(s, when) {
+  const msg = el("div", "msg");
+  msg.append(el("div", "avatar", "🗺️"));
+  const b = el("div", "bubble heat");
+  const head = el("div", "head");
+  head.append(el("span", "ticker", s.ticker), el("span", "pill", "heatmap · " + (s.horizon || "idag")));
+  if (typeof s.spot === "number") head.append(el("span", "pill", "kurs ~" + s.spot));
+  head.append(el("span", "time", fmtTime.format(when)));
+  b.append(head);
+
+  const rows = el("div", "levels");
+  const add = (icon, label, value, cls) => {
+    if (!value) return;
+    const r = el("div", "lvl " + cls);
+    r.append(el("span", "ic", icon), el("span", "lb", label), el("span", "vl", value));
+    rows.append(r);
+  };
+  add("🔴", "Tak", lv(s.resistance), "res");
+  const m = s.magnet || {};
+  if (typeof m.level === "number") add("🧲", "Magnet", m.level + (m.until ? ` (till ${m.until})` : ""), "mag");
+  add("🟢", "Stöd", lv(s.support), "sup");
+  for (const t of (Array.isArray(s.trapdoor) ? s.trapdoor : [])) {
+    if (typeof t.level === "number") add("⚠️", "Fallucka", t.level + (t.note ? ` – ${t.note}` : ""), "trap");
+  }
+  b.append(rows);
+  if (s.scenario) b.append(el("div", "scen", s.scenario));
+
+  const meta = el("div", "meta");
+  if (typeof s.post_url === "string" && s.post_url.startsWith("https://x.com/")) {
+    const a = el("a", null, "Originalinlägg ↗"); a.href = s.post_url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    meta.append(a);
+  }
+  b.append(meta);
+  msg.append(b);
+  return msg;
 }
 
 async function load() {

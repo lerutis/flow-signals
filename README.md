@@ -2,7 +2,8 @@
 
 Automatisk bevakning av optionsflöden som postas av **[@FL0WG0D](https://x.com/FL0WG0D)** på X.
 Varje inlägg med en Bullflow-bild analyseras av Claude och klassas som 🚩 *misstänkt*, 🟡 *bevaka* eller brus.
-🚩/🟡 visas på en liten sida i chattstil som alla i gruppen har länken till.
+Heatmaps (prenumerantinlägg) tolkas till 🗺️ **stöd, tak, magnet och fallucka** med ett kort scenario.
+Allt visas på en liten sida i chattstil som alla i gruppen har länken till.
 
 > **Ej köpråd.** Signalerna visar bara att något avviker från det normala, inte att det kommer att stiga eller falla.
 
@@ -43,7 +44,11 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 
 | Namn | Värde |
 |---|---|
-| `X_BEARER_TOKEN` | Bearer token från X |
+| `X_API_KEY` | X-appens *Consumer Key* (API Key) |
+| `X_API_SECRET` | X-appens *Consumer Secret* |
+| `X_ACCESS_TOKEN` | *Access Token* för ditt konto (måste prenumerera på Flow God) |
+| `X_ACCESS_SECRET` | *Access Token Secret* |
+| `X_BEARER_TOKEN` | *(reserv)* Bearer token. Används bara om de fyra ovan saknas, och då syns bara publika inlägg |
 | `ANTHROPIC_API_KEY` | Nyckeln från Anthropic |
 | `NTFY_TOPIC` | *(valfritt)* ett långt, svårgissat namn, t.ex. `mnsbwd-flow-8f3k2q` |
 
