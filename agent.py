@@ -174,6 +174,30 @@ def large_image(url: str) -> str:
     return url
 
 
+def _to_posts(data: dict) -> list[dict]:
+    media = {m["media_key"]: m for m in data.get("includes", {}).get("media", [])}
+    posts = []
+    for t in data.get("data", []):
+        images = []
+        for key in t.get("attachments", {}).get("media_keys", []):
+            m = media.get(key, {})
+            url = m.get("url") or m.get("preview_image_url")
+            if m.get("type") == "photo" and url:
+                images.append(large_image(url))
+        posts.append({"id": t["id"], "text": t.get("text", ""), "created_at": t["created_at"],
+                      "images": images, "url": f"https://x.com/{X_USERNAME}/status/{t['id']}"})
+    posts.sort(key=lambda p: int(p["id"]))  # äldst först
+    return posts
+
+
+def fetch_posts_by_id(ids: list[str]) -> list[dict]:
+    data = x_get("tweets", {"ids": ",".join(ids), "tweet.fields": "created_at,attachments,text",
+                            "expansions": "attachments.media_keys", "media.fields": "url,type,preview_image_url"})
+    for err in data.get("errors", []):
+        log(f"  X-fel för {err.get('value') or err.get('resource_id')}: {err.get('title')} – {err.get('detail')}")
+    return _to_posts(data)
+
+
 def fetch_new_posts(user_id: str, since_id: str | None) -> list[dict]:
     params = {
         "max_results": 20,
@@ -355,7 +379,8 @@ def test_mode() -> int:
     state = load_json(STATE_FILE, {})
     signals = load_json(SIGNALS_FILE, {"signals": []})
     log(f"Inloggning: {'ditt konto (OAuth 1.0a)' if use_user_auth() else 'app (Bearer, bara publika inlägg)'}")
-    all_posts = fetch_new_posts(get_user_id(state), None)
+    ids = [i for i in re.split(r"[,\s]+", os.environ.get("TEST_POST_IDS", "")) if i.isdigit()]
+    all_posts = fetch_posts_by_id(ids) if ids else fetch_new_posts(get_user_id(state), None)
     log("Hämtade inlägg (nyast först):")
     for p in reversed(all_posts):
         log(f"  {p['created_at']} bilder={len(p['images'])} {p['text'][:70]!r}")
