@@ -10,7 +10,12 @@ on:
       timezone: "Europe/Stockholm"
     - cron: "7 22 * * 1-5"
       timezone: "Europe/Stockholm"
-  workflow_dispatch: {}   # gör att du kan köra manuellt via Actions-fliken
+  workflow_dispatch:      # gör att du kan köra manuellt via Actions-fliken
+    inputs:
+      test:
+        description: "Testläge: analysera de 3 senaste orderinläggen utan att spara"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +40,7 @@ jobs:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST_MODE: ${{ inputs.test && '1' || '' }}
         run: python agent.py
 
       - name: Spara signaler

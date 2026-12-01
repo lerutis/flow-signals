@@ -217,7 +217,20 @@ def notify(signal: dict) -> None:
 
 
 # ---------------------------------------------------------------- main
+def test_mode() -> int:
+    """Analyserar de 3 senaste orderinläggen och skriver ut bedömningen. Sparar ingenting."""
+    state = load_json(STATE_FILE, {})
+    posts = [p for p in fetch_new_posts(get_user_id(state), None) if p["images"]]
+    for post in list(reversed(posts))[:3]:
+        verdict = analyze(post)
+        log(f"TEST {post['url']}\n    text: {post['text'][:80]!r}\n    bedömning: {json.dumps(verdict, ensure_ascii=False)}")
+    log("Testläge klart – inget sparat.")
+    return 0
+
+
 def main() -> int:
+    if os.environ.get("TEST_MODE") == "1":
+        return test_mode()
     state = load_json(STATE_FILE, {})
     signals = load_json(SIGNALS_FILE, {"updated_at": None, "signals": []})
 
