@@ -7,14 +7,17 @@
       "ticker": "SMCI",
       "direction": "up",
       "horizon": "30 dagar",
-      "line1": "🧪 TEST – 3 660 calls till 18/12 köpta på ask, 12x OI.",
-      "line2": "Aktien behöver upp ca 12 % till $28,60. Optionen hade redan stigit 94 % idag.",
+      "line1": "🧪 TEST – Någon satsade 400 000 dollar på att SMCI stiger före 18 december.",
+      "line2": "12 gånger mer än vanligt, men köpet kom efter att aktien redan stigit idag.",
       "contract": "27,5C 18/12",
       "premium_usd": 399100,
       "vol_oi": 12,
       "post_id": "2127790311137026108",
       "post_url": "https://x.com/FL0WG0D/status/2127790311137026108",
-      "posted_at": "2026-12-01T15:41:57.000Z"
+      "posted_at": "2026-12-01T15:41:57.000Z",
+      "strength": "medel",
+      "move_needed_pct": 12,
+      "days": 17
     },
     {
       "type": "order",
@@ -22,14 +25,17 @@
       "ticker": "CBRS",
       "direction": "up",
       "horizon": "kort sikt",
-      "line1": "🧪 TEST – 1 500 calls köpta dagen före Nvidia-nyheten, 31x OI.",
-      "line2": "Aktien steg ca +27 % dagen efter – bör hålla ~$118.",
+      "line1": "🧪 TEST – Någon satsade 870 000 dollar på att CBRS stiger före nyår.",
+      "line2": "30 gånger mer än vanligt – dagen före en stor nyhet. Aktien steg 27 % dagen efter.",
       "contract": "110C 31/12",
       "premium_usd": 870000,
       "vol_oi": 31,
       "post_id": "2127410097681006748",
       "post_url": "https://x.com/FL0WG0D/status/2127410097681006748",
-      "posted_at": "2026-11-30T14:31:07.000Z"
+      "posted_at": "2026-11-30T14:31:07.000Z",
+      "strength": "stark",
+      "move_needed_pct": 21,
+      "days": 31
     }
   ]
 }

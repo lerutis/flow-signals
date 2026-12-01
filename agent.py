@@ -55,6 +55,8 @@ Bedöm om ordern sticker ut som möjligt informerad handel. Kriterier i ungefär
 5. Avstånd i standardavvikelser: uppskatta implicit volatilitet från optionspriset.
 6. Order lagd EFTER en redan publicerad nyhet, eller option som redan rusat samma dag = "noise".
 Nivåer: "flag" (flera starka tecken samtidigt), "watch" (intressant men med motsignaler), "noise".
+Språk för line1/line2: skriv som till en kompis som inte kan optioner. Använd INTE facktermer som OI, ask, bid, strike, IV, OTM, delta, sweep, premie eller "calls/puts" – skriv "satsar på att aktien stiger/faller" i stället. Max ca 90 tecken per rad.
+"strength" ska spegla hur tydligt signalen pekar: "stark" = flera starka tecken samtidigt, "medel" = intressant men med motsignaler, "svag" = tveksam.
 
 ## B) HEATMAP – gamma-/exponerings-heatmap (rader = lösenpriser, kolumner = förfallodagar, gröna/röda celler)
 Läs ut nivåer per ticker (en bild kan innehålla flera, t.ex. SPY, SPX och QQQ). Markerad rad = ungefärlig aktuell kurs.
@@ -63,6 +65,8 @@ Läs ut nivåer per ticker (en bild kan innehålla flera, t.ex. SPY, SPX och QQQ
 - Stor negativ nod (röd/lila) = FALLUCKA / accelerationszon: inget stöd, rörelsen kan gå snabbt igenom.
 - Notera om en nivå byter roll mellan förfallodagar (t.ex. tak i dag men magnet nästa förfall).
 Använd även Flow Gods egen text. Varje nivå MÅSTE ha en roll – skriv aldrig en siffra utan roll.
+"scenario" ska vara vardagsspråk utan facktermer, max två korta meningar, och tydligt säga vilket håll som verkar mest troligt enligt kartan. Ex: "Kartan lutar uppåt: håller 735 dras kursen gärna mot 740. Faller den under 735 kan det gå snabbt ner mot 728."
+Sätt även "bias": "uppåt" | "nedåt" | "neutral" för vilket håll kartan lutar.
 Om "Tidigare heatmap-nivåer" anges nedan och nivåerna i stort sett är desamma: sätt "new_levels": false.
 
 ## Svar
@@ -73,8 +77,11 @@ Svara ENDAST med ett JSON-objekt, utan annan text:
     "level": "flag" | "watch" | "noise",
     "ticker": "CBRS", "direction": "up" | "down",
     "horizon": "kort sikt" | "30 dagar" | "lång sikt",
-    "line1": "Vad som köptes och varför det sticker ut (max ca 90 tecken, enkel svenska).",
-    "line2": "Vad aktien behöver göra (max ca 90 tecken).",
+    "strength": "svag" | "medel" | "stark",   // hur tydligt signalen pekar åt sitt håll
+    "move_needed_pct": 12,                   // hur många % aktien måste röra sig för att satsningen ska löna sig
+    "days": 17,                              // dagar kvar till förfall
+    "line1": "Vad någon satsade på, i vardagsspråk. Ex: 'Någon satsade 870 000 dollar på att CBRS stiger före nyår.'",
+    "line2": "Varför det är ovanligt, i vardagsspråk. Ex: 'Det är 30 gånger mer än vad som brukar handlas – och det skedde dagen före en stor nyhet.'",
     "contract": "110C 31/12", "premium_usd": 870000, "vol_oi": 31.0
   },
   "heatmaps": [                    // bara om kind = heatmap, max en per ticker
@@ -313,6 +320,9 @@ def parse_response(text: str) -> list[dict]:
             "ticker": ticker,
             "direction": "down" if o.get("direction") == "down" else "up",
             "horizon": o.get("horizon") if o.get("horizon") in ("kort sikt", "30 dagar", "lång sikt") else "30 dagar",
+            "strength": o.get("strength") if o.get("strength") in ("svag", "medel", "stark") else ("stark" if o["level"] == "flag" else "medel"),
+            "move_needed_pct": _num(o.get("move_needed_pct")),
+            "days": _num(o.get("days")),
             "line1": _clean(o.get("line1")),
             "line2": _clean(o.get("line2")),
             "contract": _clean(o.get("contract"), 30),
@@ -343,6 +353,7 @@ def parse_response(text: str) -> list[dict]:
                 "magnet": {"level": _num(magnet.get("level")), "until": _clean(magnet.get("until"), 20)},
                 "trapdoor": trapdoor,
                 "scenario": _clean(h.get("scenario"), 240),
+                "bias": h.get("bias") if h.get("bias") in ("uppåt", "nedåt", "neutral") else "neutral",
             })
         return result
     return []

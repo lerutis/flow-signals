@@ -43,6 +43,13 @@
   .l1 { margin-top: 6px; } .l2 { color: var(--muted); margin-top: 2px; }
   .meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); }
   .meta a { color: var(--accent); text-decoration: none; }
+  .verdict { margin-top: 8px; padding: 8px 11px; border-radius: 10px; }
+  .verdict .vt { font-weight: 800; font-size: 14.5px; letter-spacing: .3px; }
+  .verdict .vs { font-size: 13.5px; margin-top: 2px; color: var(--text); }
+  .verdict.up { background: rgba(61,220,132,.13); } .verdict.up .vt { color: var(--up); }
+  .verdict.down { background: rgba(255,107,107,.13); } .verdict.down .vt { color: var(--down); }
+  .verdict.flat { background: var(--panel); } .verdict.flat .vt { color: var(--muted); }
+  .l1 { font-weight: 500; }
   .bubble.heat { border-left-color: var(--accent); }
   .levels { margin-top: 8px; display: grid; gap: 3px; }
   .lvl { display: grid; grid-template-columns: 22px 66px 1fr; align-items: baseline; font-size: 14px; }
@@ -107,15 +114,20 @@ function render(data) {
     const b = el("div", "bubble" + (isFlag ? " flag" : ""));
     const head = el("div", "head");
     head.append(el("span", "ticker", s.ticker));
-    head.append(el("span", "dir " + (s.direction === "down" ? "down" : "up"), s.direction === "down" ? "⬇ ner" : "⬆ upp"));
-    head.append(el("span", "pill", s.horizon));
     head.append(el("span", "time", fmtTime.format(when)));
-    b.append(head, el("div", "l1", s.line1), el("div", "l2", s.line2));
+    b.append(head);
+
+    const down = s.direction === "down";
+    const strength = s.strength || (isFlag ? "stark" : "medel");
+    b.append(verdict(down ? "down" : "up", `${down ? "⬇ PEKAR NEDÅT" : "⬆ PEKAR UPPÅT"} · ${strength} signal`, need(s)));
+    b.append(el("div", "l1", s.line1), el("div", "l2", s.line2));
 
     const meta = el("div", "meta");
-    if (s.contract) meta.append(el("span", null, s.contract));
-    const p = money(s.premium_usd); if (p) meta.append(el("span", null, p));
-    if (typeof s.vol_oi === "number") meta.append(el("span", null, `Vol/OI ${s.vol_oi.toFixed(0)}x`));
+    const bits = [];
+    if (s.contract) bits.push(s.contract);
+    const p = money(s.premium_usd); if (p) bits.push(p);
+    if (typeof s.vol_oi === "number") bits.push(`${s.vol_oi.toFixed(0)}x normal volym`);
+    if (bits.length) meta.append(el("span", null, "Detaljer: " + bits.join(" · ")));
     if (typeof s.post_url === "string" && s.post_url.startsWith("https://x.com/")) {
       const a = el("a", null, "Originalinlägg ↗"); a.href = s.post_url; a.target = "_blank"; a.rel = "noopener noreferrer";
       meta.append(a);
@@ -124,6 +136,21 @@ function render(data) {
     msg.append(b);
     feed.append(msg);
   }
+}
+
+function need(s) {
+  const pct = typeof s.move_needed_pct === "number" ? Math.abs(s.move_needed_pct) : null;
+  const sign = s.direction === "down" ? "−" : "+";
+  if (pct != null && typeof s.days === "number") return `Aktien behöver ${sign}${pct.toFixed(0)} % inom ${Math.round(s.days)} dagar`;
+  if (pct != null) return `Aktien behöver ${sign}${pct.toFixed(0)} %`;
+  return s.horizon ? `Tidshorisont: ${s.horizon}` : "";
+}
+
+function verdict(cls, title, sub) {
+  const v = el("div", "verdict " + cls);
+  v.append(el("div", "vt", title));
+  if (sub) v.append(el("div", "vs", sub));
+  return v;
 }
 
 function lv(xs) { return (Array.isArray(xs) ? xs : []).filter(x => typeof x === "number").join(" · "); }
@@ -137,6 +164,8 @@ function renderHeatmap(s, when) {
   if (typeof s.spot === "number") head.append(el("span", "pill", "kurs ~" + s.spot));
   head.append(el("span", "time", fmtTime.format(when)));
   b.append(head);
+  const bias = s.bias === "uppåt" ? ["up", "⬆ KARTAN LUTAR UPPÅT"] : s.bias === "nedåt" ? ["down", "⬇ KARTAN LUTAR NEDÅT"] : ["flat", "↔ KARTAN ÄR NEUTRAL"];
+  b.append(verdict(bias[0], bias[1], ""));
 
   const rows = el("div", "levels");
   const add = (icon, label, value, cls) => {
