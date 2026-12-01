@@ -1,0 +1,42 @@
+name: Prenumerantinlägg (StorErik)
+
+on:
+  schedule:
+    # Var 5:e minut, UTC, täcker USA-börsen vinter- och sommartid. Körs på StorErik (self-hosted runner).
+    - cron: "*/5 13-21 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flow-subscriber
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: self-hosted
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Läs prenumerantinlägg
+        shell: powershell
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PYTHONIOENCODING: utf-8
+        run: python subscriber_reader.py
+
+      - name: Spara
+        shell: powershell
+        run: |
+          git config user.name "flow-signals-bot"
+          git config user.email "flow-signals-bot@users.noreply.github.com"
+          git add docs/subscriber.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "Prenumerantsignaler $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+            for ($i = 0; $i -lt 3; $i++) { git pull --rebase -q; git push; if ($LASTEXITCODE -eq 0) { break }; Start-Sleep 5 }
+          } else { "Inga nya signaler." }
+          $global:LASTEXITCODE = 0
