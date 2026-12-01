@@ -44,8 +44,10 @@ if (-not (Test-Path "$Base\runner\.runner")) {
   Write-Host "GitHub-sidan har öppnats i webbläsaren." -ForegroundColor Yellow
   Write-Host "Kopiera raden under 'Configure' som börjar med ./config.cmd --url ... --token ..." -ForegroundColor Yellow
   $line = Read-Host "Klistra in raden här och tryck Enter"
-  $token = [regex]::Match($line, "--token\s+(\S+)").Groups[1].Value
-  if (-not $token) { throw "Hittade ingen --token i raden. Kör kommandot igen och klistra in hela config-raden." }
+  $token = [regex]::Match($line, "--token\s+['`"]?([A-Za-z0-9]{20,})").Groups[1].Value
+  if (-not $token) { throw "Hittade ingen giltig --token i raden. Ladda om GitHub-sidan och klistra in hela config-raden igen." }
+  Write-Host ("Token läst: {0}…{1} ({2} tecken)" -f $token.Substring(0,4), $token.Substring($token.Length-3), $token.Length)
+  Remove-Item "$Base\runner\.credentials*", "$Base\runner\.runner" -ErrorAction SilentlyContinue
   Push-Location "$Base\runner"
   & .\config.cmd --url $Repo --token $token --name "StorErik" --unattended --replace
   Pop-Location
