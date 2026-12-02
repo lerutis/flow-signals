@@ -1,0 +1,42 @@
+name: GEX-karta
+# Proof-of-concept: GEX från Cboe:s gratisdata (ca 15 min fördröjd) → docs/gex.json → docs/gex.html
+
+on:
+  schedule:
+    # UTC, vardagar. Täcker USA-börsen (15:30–22:00 svensk tid) vinter- och sommartid.
+    # Andra minuter än flow.yml så att de två inte krockar vid push.
+    - cron: "4,19,34,49 13-21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gex-map
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Räkna GEX
+        run: python gex/gex.py
+
+      - name: Spara
+        run: |
+          git config user.name "flow-signals-bot"
+          git config user.email "flow-signals-bot@users.noreply.github.com"
+          git add docs/gex.json
+          if git diff --cached --quiet; then
+            echo "Inga ändringar."
+          else
+            git commit -m "GEX $(TZ=Europe/Stockholm date '+%Y-%m-%d %H:%M')"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi

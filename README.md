@@ -68,6 +68,21 @@ Installera appen **ntfy** (iOS/Android), tryck på **+** och prenumerera på sam
 - **Claude API:** en bildanalys per orderinlägg, ungefär 50–150 kr i månaden.
 - **GitHub Actions/Pages:** gratis i ett publikt repo.
 
+## 🧲 GEX-karta (proof-of-concept)
+
+Egen gamma exposure-karta för SPX, SPY, QQQ och IWM, byggd på **Cboe:s gratisdata** (ca 15 min fördröjd).
+Sidan ligger på `https://<användarnamn>.github.io/flow-signals/gex.html`.
+
+| Fil | Vad den gör |
+|---|---|
+| `gex/gex.py` | Hämtar optionskedjorna, räknar GEX per strike, gamma flip, call/put wall (bara standardbiblioteket) |
+| `docs/gex.json` | Resultatet (skrivs av workflowen) |
+| `docs/gex.html` | Heatmap-sidan, med förklaringar av hur den ska läsas |
+| `.github/workflows/gex.yml` | Körs var 15:e minut under börstid. Kan också köras manuellt |
+
+Inga nycklar behövs. Begränsningar: open interest är från gårdagens stängning och datan är fördröjd. Dagens nya positioner
+syns inte. Det kräver betald avslutsdata (t.ex. ThetaData eller Databento).
+
 ## Bra att veta
 - GitHubs schemaläggning är inte exakt. Körningar kan bli några minuter sena vid hög belastning.
 - Schemat stängs av automatiskt efter 60 dagar utan aktivitet i repot. Det händer inte så länge signaler committas.
