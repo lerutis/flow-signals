@@ -1,6 +1,36 @@
 {
-  "updated_at": "2026-12-02T18:38:24Z",
+  "updated_at": "2026-12-02T20:37:38Z",
   "signals": [
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "SKHY",
+      "bias": "neutral",
+      "line1": "Satsningen på att SKHY stiger före fredag går trögt – aktien måste upp ca 9 % på två dagar.",
+      "line2": "Flow God: storköparen kan ha sålt av under dagen. Det syns först i morgon bitti.",
+      "post_id": "2128222167817245005",
+      "post_url": "https://x.com/FL0WG0D/status/2128222167817245005",
+      "posted_at": "2026-12-02T20:17:59.000Z"
+    },
+    {
+      "type": "order",
+      "source": "subscriber",
+      "level": "watch",
+      "ticker": "AMD",
+      "direction": "up",
+      "horizon": "kort sikt",
+      "strength": "medel",
+      "move_needed_pct": 6.6,
+      "days": 9,
+      "line1": "Någon satsade 2,7 miljoner dollar på att AMD stiger över ca 496 före 11 december.",
+      "line2": "Köpt i jämn takt hela dagen – ca 2,6 gånger mer än vanligt, utan att priset rusat.",
+      "contract": "480C 11/12",
+      "premium_usd": 2700000,
+      "vol_oi": 2.6,
+      "post_id": "2128221539602460861",
+      "post_url": "https://x.com/FL0WG0D/status/2128221539602460861",
+      "posted_at": "2026-12-02T20:15:30.000Z"
+    },
     {
       "type": "heatmap",
       "source": "subscriber",
