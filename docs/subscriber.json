@@ -1,6 +1,121 @@
 {
-  "updated_at": "2026-12-01T18:08:42+00:00",
+  "updated_at": "2026-12-02T14:37:27+00:00",
   "signals": [
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "spot": 738.88,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [],
+      "resistance": [
+        740
+      ],
+      "magnet": {
+        "level": 745,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 736,
+          "note": "Flow Gods första stopp, men kartan är svag där – kan gå fort"
+        },
+        {
+          "level": 730,
+          "note": "nästa svaga punkt nedåt"
+        }
+      ],
+      "scenario": "740 är dagens nyckel: tar sig SPY över den kan kursen dras mot 745. Klarar den inte 740 är 736 första stopp, och under det finns lite stöd.",
+      "post_id": "2128133639389290510",
+      "post_url": "https://x.com/FL0WG0D/status/2128133639389290510",
+      "posted_at": "2026-12-02T14:26:13.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPX",
+      "spot": 7404.2,
+      "horizon": "idag",
+      "bias": "uppåt",
+      "support": [
+        7400,
+        7375
+      ],
+      "resistance": [
+        7425
+      ],
+      "magnet": {
+        "level": 7450,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 7350,
+          "note": "stor svag punkt – kan gå fort om 7375 bryts"
+        }
+      ],
+      "scenario": "Kartan lutar uppåt: håller 7400 dras index gärna mot 7425–7450. Under 7375 kan det gå fort ner mot 7350.",
+      "post_id": "2128133639389290510",
+      "post_url": "https://x.com/FL0WG0D/status/2128133639389290510",
+      "posted_at": "2026-12-02T14:26:13.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "QQQ",
+      "spot": 666.03,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [],
+      "resistance": [
+        670
+      ],
+      "magnet": {
+        "level": 675,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 660,
+          "note": "största svaga punkten – kan gå fort"
+        }
+      ],
+      "scenario": "QQQ står mellan två lägen: över 670 kan den dras mot 675. Under 663 finns lite stöd ner mot 660.",
+      "post_id": "2128133639389290510",
+      "post_url": "https://x.com/FL0WG0D/status/2128133639389290510",
+      "posted_at": "2026-12-02T14:26:13.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "META",
+      "spot": 651.73,
+      "horizon": "idag",
+      "bias": "uppåt",
+      "support": [
+        650,
+        645
+      ],
+      "resistance": [
+        655,
+        665
+      ],
+      "magnet": {
+        "level": 660,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 630,
+          "note": "svagt område 627,5–632,5 – kan gå fort om 645 bryts"
+        }
+      ],
+      "scenario": "Kartan lutar uppåt: håller META över 650 kan den ta sig mot 655–660–665 idag. Under 647,5 bryts bilden.",
+      "post_id": "2128131534570012714",
+      "post_url": "https://x.com/FL0WG0D/status/2128131534570012714",
+      "posted_at": "2026-12-02T14:17:51.000Z"
+    },
     {
       "type": "comment",
       "source": "subscriber",
