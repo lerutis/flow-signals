@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-02T15:11:07+00:00",
+  "updated_at": "2026-12-02T15:37:14+00:00",
   "signals": [
+    {
+      "type": "order",
+      "level": "watch",
+      "ticker": "SKHY",
+      "direction": "up",
+      "horizon": "lång sikt",
+      "strength": "medel",
+      "move_needed_pct": 29,
+      "days": 107,
+      "line1": "Någon satsade 2,1 miljoner dollar på att SKHY stiger före mitten av mars 2027.",
+      "line2": "Stort köp, men bara ca 2 gånger mer än vanligt, och aktien måste upp rejält (~29 %).",
+      "contract": "160C 19/3/27",
+      "premium_usd": 2100000,
+      "vol_oi": 1.7,
+      "post_id": "2128150203823952114",
+      "post_url": "https://x.com/FL0WG0D/status/2128150203823952114",
+      "posted_at": "2026-12-02T15:32:02.000Z"
+    },
+    {
+      "type": "order",
+      "level": "watch",
+      "ticker": "NTGR",
+      "direction": "up",
+      "horizon": "lång sikt",
+      "strength": "svag",
+      "move_needed_pct": 21,
+      "days": 107,
+      "line1": "Någon satsade ca 770 000 dollar på att NTGR stiger före mitten av mars 2027.",
+      "line2": "Köpet är stort för ett litet bolag, men tiden är lång och bara dubbelt så mycket som vanligt handlades.",
+      "contract": "23C 19/3/27",
+      "premium_usd": 770900,
+      "vol_oi": 2.0,
+      "post_id": "2128145061833584918",
+      "post_url": "https://x.com/FL0WG0D/status/2128145061833584918",
+      "posted_at": "2026-12-02T15:11:36.000Z"
+    },
     {
       "type": "order",
       "level": "flag",
