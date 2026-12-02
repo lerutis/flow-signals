@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-02T17:36:23+00:00",
+  "updated_at": "2026-12-02T18:37:17+00:00",
   "signals": [
+    {
+      "type": "order",
+      "level": "flag",
+      "ticker": "CRWV",
+      "direction": "up",
+      "horizon": "kort sikt",
+      "strength": "medel",
+      "move_needed_pct": 7.5,
+      "days": 9,
+      "line1": "Någon satsade 1,4 miljoner dollar på att CRWV stiger över ca 56 före 11 december.",
+      "line2": "Ca 8 gånger mer än vanligt, köpt i ett svep – men priset har redan stigit 12 % idag.",
+      "contract": "53C 11/12",
+      "premium_usd": 1600000,
+      "vol_oi": 8.0,
+      "post_id": "2128191745837924856",
+      "post_url": "https://x.com/FL0WG0D/status/2128191745837924856",
+      "posted_at": "2026-12-02T18:17:06.000Z"
+    },
     {
       "type": "order",
       "level": "watch",
