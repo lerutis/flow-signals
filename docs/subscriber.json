@@ -1,6 +1,103 @@
 {
-  "updated_at": "2026-12-02T14:37:27+00:00",
+  "updated_at": "2026-12-02T15:38:17Z",
   "signals": [
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "spot": 737.36,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [
+        736
+      ],
+      "resistance": [
+        742,
+        745
+      ],
+      "magnet": {
+        "level": 740,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 730,
+          "note": "inget stöd emellan – kan gå fort under 736"
+        }
+      ],
+      "scenario": "SPY studsade ner från 740 men håller 736. Håller 736 dras kursen gärna tillbaka mot 740. Under 736 kan det gå fort mot 730.",
+      "post_id": "2128149757092679944",
+      "post_url": "https://x.com/FL0WG0D/status/2128149757092679944",
+      "posted_at": "2026-12-02T15:30:15.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPX",
+      "spot": 7388.51,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [
+        7375
+      ],
+      "resistance": [
+        7405,
+        7425
+      ],
+      "magnet": {
+        "level": 7450,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 7350,
+          "note": "stor svag punkt – under 7375 kan det gå fort"
+        }
+      ],
+      "scenario": "SPX har tappat 7400. Tar den sig tillbaka över 7405 kan 7425–7450 locka. Under 7375 kan det gå snabbt mot 7350.",
+      "post_id": "2128149757092679944",
+      "post_url": "https://x.com/FL0WG0D/status/2128149757092679944",
+      "posted_at": "2026-12-02T15:30:15.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "QQQ",
+      "spot": 662.91,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [
+        657
+      ],
+      "resistance": [
+        675
+      ],
+      "magnet": {
+        "level": 670,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 660,
+          "note": "stor svag punkt strax under kursen – kan gå fort"
+        }
+      ],
+      "scenario": "QQQ är svagast idag. Inget starkt stöd förrän 657 – tappas 660 kan det gå fort. Uppåt är 670 målet.",
+      "post_id": "2128149757092679944",
+      "post_url": "https://x.com/FL0WG0D/status/2128149757092679944",
+      "posted_at": "2026-12-02T15:30:15.000Z"
+    },
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "META",
+      "bias": "neutral",
+      "line1": "Flow God: META måste hålla 650 – det är dagens viktigaste nivå.",
+      "line2": "Håller 650 är 655–665 möjligt idag. Under 650 bryts bilden.",
+      "post_id": "2128143834899226972",
+      "post_url": "https://x.com/FL0WG0D/status/2128143834899226972",
+      "posted_at": "2026-12-02T15:06:43.000Z"
+    },
     {
       "type": "heatmap",
       "source": "subscriber",
