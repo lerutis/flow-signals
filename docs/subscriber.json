@@ -1,6 +1,65 @@
 {
-  "updated_at": "2026-12-02T15:38:17Z",
+  "updated_at": "2026-12-02T18:38:24Z",
   "signals": [
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "spot": 740.88,
+      "horizon": "idag",
+      "bias": "uppåt",
+      "support": [
+        740
+      ],
+      "resistance": [
+        742,
+        745
+      ],
+      "magnet": {
+        "level": 740,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 736,
+          "note": "inget stöd under 739 – kan gå fort"
+        }
+      ],
+      "scenario": "SPY har tagit sig över 740 – enligt Flow God för stark just nu. 742 växer som nästa steg. Under 739 kan det gå fort mot 736.",
+      "post_id": "2128192820150259884",
+      "post_url": "https://x.com/FL0WG0D/status/2128192820150259884",
+      "posted_at": "2026-12-02T18:21:22.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPX",
+      "spot": 7423.17,
+      "horizon": "idag",
+      "bias": "uppåt",
+      "support": [
+        7405,
+        7400
+      ],
+      "resistance": [
+        7425,
+        7435
+      ],
+      "magnet": {
+        "level": 7450,
+        "until": "ons 2/12"
+      },
+      "trapdoor": [
+        {
+          "level": 7370,
+          "note": "lite stöd under 7400 – kan gå fort"
+        }
+      ],
+      "scenario": "7450 har tänts – dagens klart största magnet. Över 7425 dras index gärna dit. Under 7400 kan det gå fort mot 7370.",
+      "post_id": "2128192820150259884",
+      "post_url": "https://x.com/FL0WG0D/status/2128192820150259884",
+      "posted_at": "2026-12-02T18:21:22.000Z"
+    },
     {
       "type": "heatmap",
       "source": "subscriber",
