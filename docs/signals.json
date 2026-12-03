@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-02T20:36:27+00:00",
+  "updated_at": "2026-12-03T14:37:06+00:00",
   "signals": [
+    {
+      "type": "order",
+      "level": "watch",
+      "ticker": "TSLA",
+      "direction": "up",
+      "horizon": "30 dagar",
+      "strength": "medel",
+      "move_needed_pct": 7.4,
+      "days": 28,
+      "line1": "Någon satsade 6,6 miljoner dollar på att Tesla stiger över ca 453 före nyår.",
+      "line2": "Stor summa och kort tid, men bara ca 4 gånger vanlig nivå – kan vara del av en större affär.",
+      "contract": "440C 31/12",
+      "premium_usd": 6600000,
+      "vol_oi": 4.25,
+      "post_id": "2128498664142438832",
+      "post_url": "https://x.com/FL0WG0D/status/2128498664142438832",
+      "posted_at": "2026-12-03T14:36:41.000Z"
+    },
     {
       "type": "order",
       "level": "watch",
