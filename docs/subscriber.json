@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-03T14:40:34Z",
+  "updated_at": "2026-12-03T15:39:53Z",
   "signals": [
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "bias": "neutral",
+      "line1": "SPY står nu precis vid 736 – enligt Flow God kartans starkaste nivå just nu.",
+      "line2": "Håller 736 kan kursen ta sig mot 740, men han betonar att inget är säkert.",
+      "post_id": "2128509645073309746",
+      "post_url": "https://x.com/FL0WG0D/status/2128509645073309746",
+      "posted_at": "2026-12-03T15:20:19.000Z"
+    },
     {
       "type": "heatmap",
       "ticker": "SPY",
