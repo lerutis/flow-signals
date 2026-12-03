@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-03T18:38:35Z",
+  "updated_at": "2026-12-03T19:36:36Z",
   "signals": [
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "bias": "uppåt",
+      "line1": "Flow God om SPY: en stängning över 740 i kväll vore idealt för att nå 745 i morgon.",
+      "line2": "745 är fredagens magnet. Under 740 är vägen dit osäkrare, 736 styr fortfarande.",
+      "post_id": "2128572128093995505",
+      "post_url": "https://x.com/FL0WG0D/status/2128572128093995505",
+      "posted_at": "2026-12-03T19:28:36.000Z"
+    },
     {
       "type": "heatmap",
       "source": "subscriber",
