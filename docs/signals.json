@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-03T14:37:06+00:00",
+  "updated_at": "2026-12-03T15:36:59+00:00",
   "signals": [
+    {
+      "type": "order",
+      "level": "watch",
+      "ticker": "SNDK",
+      "direction": "up",
+      "horizon": "30 dagar",
+      "strength": "medel",
+      "move_needed_pct": 16,
+      "days": 78,
+      "line1": "Någon satsade 25 miljoner dollar på att SNDK stiger före 19 feb 2027.",
+      "line2": "27 gånger mer än vanligt, och aktien är nu +10 % – men mycket av rörelsen har redan skett.",
+      "contract": "105C 19/2-27",
+      "premium_usd": 25200000,
+      "vol_oi": 27.6,
+      "post_id": "2128504199230951618",
+      "post_url": "https://x.com/FL0WG0D/status/2128504199230951618",
+      "posted_at": "2026-12-03T14:58:41.000Z"
+    },
     {
       "type": "order",
       "level": "watch",
