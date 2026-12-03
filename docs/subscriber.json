@@ -1,6 +1,37 @@
 {
-  "updated_at": "2026-12-03T16:37:36Z",
+  "updated_at": "2026-12-03T18:38:35Z",
   "signals": [
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPCX",
+      "spot": 138.91,
+      "horizon": "denna vecka",
+      "bias": "neutral",
+      "support": [
+        137,
+        135
+      ],
+      "resistance": [
+        140,
+        142,
+        145
+      ],
+      "magnet": {
+        "level": 137,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 130,
+          "note": "under 133 finns inget stöd – kan gå fort mot 130"
+        }
+      ],
+      "scenario": "SPCX vid 139 dras mot 137, fredagens starkaste nivå. Över 140 kan 142–145 locka. Under 133 kan det gå fort mot 130.",
+      "post_id": "2128551442621538357",
+      "post_url": "https://x.com/FL0WG0D/status/2128551442621538357",
+      "posted_at": "2026-12-03T18:06:25.000Z"
+    },
     {
       "type": "heatmap",
       "source": "subscriber",
