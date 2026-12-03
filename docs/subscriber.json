@@ -1,6 +1,103 @@
 {
-  "updated_at": "2026-12-03T15:39:53Z",
+  "updated_at": "2026-12-03T16:37:36Z",
   "signals": [
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "spot": 738.62,
+      "horizon": "denna vecka",
+      "bias": "uppåt",
+      "support": [
+        736
+      ],
+      "resistance": [
+        740
+      ],
+      "magnet": {
+        "level": 745,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 735,
+          "note": "under 736 finns lite stöd – kan gå fort mot 730"
+        }
+      ],
+      "scenario": "Flow God: SPY måste över 740 och stanna där – då lockar 745 i morgon. 736 styr fortfarande.",
+      "post_id": "2128525516978442503",
+      "post_url": "https://x.com/FL0WG0D/status/2128525516978442503",
+      "posted_at": "2026-12-03T16:23:23.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPX",
+      "spot": 7400.99,
+      "horizon": "denna vecka",
+      "bias": "neutral",
+      "support": [
+        7390
+      ],
+      "resistance": [
+        7410,
+        7430
+      ],
+      "magnet": {
+        "level": 7460,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 7380,
+          "note": "stor svag zon 7380–7370 – kan gå fort"
+        }
+      ],
+      "scenario": "SPX står vid 7400. Över 7410 kan 7460 locka i morgon. Under 7390 kan det gå fort mot 7370.",
+      "post_id": "2128525516978442503",
+      "post_url": "https://x.com/FL0WG0D/status/2128525516978442503",
+      "posted_at": "2026-12-03T16:23:23.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "QQQ",
+      "spot": 672.92,
+      "horizon": "denna vecka",
+      "bias": "neutral",
+      "support": [
+        670
+      ],
+      "resistance": [
+        675,
+        680
+      ],
+      "magnet": {
+        "level": 673,
+        "until": "tor 3/12"
+      },
+      "trapdoor": [
+        {
+          "level": 667,
+          "note": "tunt under 670 – kan gå fort mot 666"
+        }
+      ],
+      "scenario": "QQQ har nått 673, dagens starkaste nivå. Över 670 ser det stabilt ut; 675–680 lockar uppåt.",
+      "post_id": "2128525516978442503",
+      "post_url": "https://x.com/FL0WG0D/status/2128525516978442503",
+      "posted_at": "2026-12-03T16:23:23.000Z"
+    },
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "AMD",
+      "bias": "uppåt",
+      "line1": "Gårdagens stora satsning på att AMD stiger har nu mer än dubblats i värde.",
+      "line2": "Flow Gods AMD-signal från i går har fungerat hittills – målet är 11 december.",
+      "post_id": "2128521404723196076",
+      "post_url": "https://x.com/FL0WG0D/status/2128521404723196076",
+      "posted_at": "2026-12-03T16:07:03.000Z"
+    },
     {
       "type": "comment",
       "source": "subscriber",
