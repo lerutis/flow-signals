@@ -1,6 +1,95 @@
 {
-  "updated_at": "2026-12-02T20:37:38Z",
+  "updated_at": "2026-12-03T14:40:34Z",
   "signals": [
+    {
+      "type": "heatmap",
+      "ticker": "SPY",
+      "spot": 733.68,
+      "horizon": "idag",
+      "bias": "nedåt",
+      "support": [],
+      "resistance": [
+        736,
+        740
+      ],
+      "magnet": {
+        "level": 741,
+        "until": "tor 3/12"
+      },
+      "trapdoor": [
+        {
+          "level": 730,
+          "note": "stor nod under kursen – inget stöd på vägen dit"
+        }
+      ],
+      "scenario": "Flow God: 736 är dagens viktigaste nivå. Under den finns inget stöd ner mot 730.",
+      "source": "subscriber",
+      "post_id": "2128497298070262243",
+      "post_url": "https://x.com/FL0WG0D/status/2128497298070262243",
+      "posted_at": "2026-12-03T14:31:16.000Z"
+    },
+    {
+      "type": "heatmap",
+      "ticker": "SPX",
+      "spot": 7350.08,
+      "horizon": "idag",
+      "bias": "nedåt",
+      "support": [
+        7335
+      ],
+      "resistance": [
+        7390
+      ],
+      "magnet": {
+        "level": 7410,
+        "until": "tor 3/12"
+      },
+      "trapdoor": [
+        {
+          "level": 7325,
+          "note": "svagt område – kan gå fort"
+        },
+        {
+          "level": 7300,
+          "note": "dagens största nod nedåt"
+        }
+      ],
+      "scenario": "Lite stöd under 7350. Bryts 7335 kan det gå fort mot 7300. Uppåt lockar 7410.",
+      "source": "subscriber",
+      "post_id": "2128497298070262243",
+      "post_url": "https://x.com/FL0WG0D/status/2128497298070262243",
+      "posted_at": "2026-12-03T14:31:16.000Z"
+    },
+    {
+      "type": "heatmap",
+      "ticker": "QQQ",
+      "spot": 664.69,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [],
+      "resistance": [
+        670
+      ],
+      "magnet": {
+        "level": 670,
+        "until": "tor 3/12"
+      },
+      "trapdoor": [
+        {
+          "level": 661,
+          "note": "inget stöd – kan gå fort"
+        },
+        {
+          "level": 650,
+          "note": "nästa större nivå nedåt"
+        }
+      ],
+      "scenario": "QQQ dras mot 670 uppåt. Under 661 finns lite stöd ner mot 650.",
+      "source": "subscriber",
+      "post_id": "2128497298070262243",
+      "post_url": "https://x.com/FL0WG0D/status/2128497298070262243",
+      "posted_at": "2026-12-03T14:31:16.000Z"
+    },
     {
       "type": "comment",
       "source": "subscriber",
