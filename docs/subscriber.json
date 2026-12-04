@@ -1,6 +1,47 @@
 {
-  "updated_at": "2026-12-04T14:37:21Z",
+  "updated_at": "2026-12-04T15:38:10Z",
   "signals": [
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "QQQ",
+      "bias": "nedåt",
+      "line1": "Den som satsade 14,5 miljoner dollar på att QQQ stiger före nyår har nu sålt.",
+      "line2": "Satsningen hade tappat ungefär hälften. Flow God undrar om julrallyt är inställt.",
+      "post_id": "2128872999608852925",
+      "post_url": "https://x.com/FL0WG0D/status/2128872999608852925",
+      "posted_at": "2026-12-04T15:24:10.000Z"
+    },
+    {
+      "type": "comment",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "bias": "nedåt",
+      "line1": "SPY klarade inte att hålla 735 och föll ner mot 730 – precis som Flow God varnade för.",
+      "line2": "735 är nu tak ovanför. Under 730 finns lite stöd ända ner mot ca 722.",
+      "post_id": "2128865750828171532",
+      "post_url": "https://x.com/FL0WG0D/status/2128865750828171532",
+      "posted_at": "2026-12-04T14:55:22.000Z"
+    },
+    {
+      "type": "order",
+      "source": "subscriber",
+      "level": "watch",
+      "ticker": "MAGS",
+      "direction": "down",
+      "horizon": "30 dagar",
+      "strength": "medel",
+      "move_needed_pct": 11,
+      "days": 42,
+      "line1": "Någon satsade 2 miljoner dollar på att MAGS (de sju techjättarna) faller före 15 jan.",
+      "line2": "25 gånger mer än vanligt, lagt direkt vid öppning efter dagens svaga AI-nyheter.",
+      "contract": "60P 15/1",
+      "premium_usd": 2000000,
+      "vol_oi": 25,
+      "post_id": "2128861866567070137",
+      "post_url": "https://x.com/FL0WG0D/status/2128861866567070137",
+      "posted_at": "2026-12-04T14:39:55.000Z"
+    },
     {
       "type": "heatmap",
       "source": "subscriber",
