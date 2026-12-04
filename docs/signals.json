@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-04T18:36:26+00:00",
+  "updated_at": "2026-12-04T19:36:19+00:00",
   "signals": [
+    {
+      "type": "order",
+      "level": "watch",
+      "ticker": "GOOG",
+      "direction": "up",
+      "horizon": "30 dagar",
+      "strength": "medel",
+      "move_needed_pct": 10,
+      "days": 35,
+      "line1": "Någon satsade ca 960 000 dollar på att GOOG stiger över 305 före 8 jan.",
+      "line2": "Köparen tog priset säljaren ville ha, och 14 gånger fler handlades än vanligt. Men det är en jättebolag.",
+      "contract": "305C 08/01/27",
+      "premium_usd": 959500,
+      "vol_oi": 14.0,
+      "post_id": "2128931184424235413",
+      "post_url": "https://x.com/FL0WG0D/status/2128931184424235413",
+      "posted_at": "2026-12-04T19:15:22.000Z"
+    },
     {
       "type": "order",
       "level": "watch",
