@@ -1,6 +1,87 @@
 {
-  "updated_at": "2026-12-03T19:36:36Z",
+  "updated_at": "2026-12-04T14:37:21Z",
   "signals": [
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "spot": 733.88,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [],
+      "resistance": [
+        735,
+        740
+      ],
+      "magnet": {
+        "level": 740,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 730,
+          "note": "inget stöd under 735 – kan gå fort ner mot 730"
+        }
+      ],
+      "scenario": "SPY öppnade nedåt efter svaga AI-nyheter. 735 är dagens nyckelnivå: över den kan 740 locka, under den testas gärna 730.",
+      "post_id": "2128859688985153977",
+      "post_url": "https://x.com/FL0WG0D/status/2128859688985153977",
+      "posted_at": "2026-12-04T14:31:16.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPX",
+      "spot": 7348.39,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [],
+      "resistance": [
+        7390,
+        7420
+      ],
+      "magnet": {
+        "level": 7440,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 7325,
+          "note": "svag zon 7350–7320 – kan gå fort"
+        }
+      ],
+      "scenario": "SPX vid 7350 saknar stöd under sig och kan snabbt falla mot 7320. Tar den sig över 7390 lockar 7440.",
+      "post_id": "2128859688985153977",
+      "post_url": "https://x.com/FL0WG0D/status/2128859688985153977",
+      "posted_at": "2026-12-04T14:31:16.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "QQQ",
+      "spot": 660.88,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [],
+      "resistance": [
+        670,
+        675
+      ],
+      "magnet": {
+        "level": 670,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 655,
+          "note": "inget stöd – kan gå fort mot 650"
+        }
+      ],
+      "scenario": "QQQ föll till 661. Dagens starkaste nivå ligger vid 670 ovanför. Nedåt finns lite stöd – 655–650 kan nås fort.",
+      "post_id": "2128859688985153977",
+      "post_url": "https://x.com/FL0WG0D/status/2128859688985153977",
+      "posted_at": "2026-12-04T14:31:16.000Z"
+    },
     {
       "type": "comment",
       "source": "subscriber",
