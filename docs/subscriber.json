@@ -1,6 +1,97 @@
 {
-  "updated_at": "2026-12-04T16:39:25Z",
+  "updated_at": "2026-12-04T18:37:25Z",
   "signals": [
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "spot": 729.85,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [
+        730,
+        722
+      ],
+      "resistance": [
+        740
+      ],
+      "magnet": {
+        "level": 740,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 728,
+          "note": "stor svag nivå strax under – kan gå fort mot 722"
+        }
+      ],
+      "scenario": "Flow God: 730 håller SPY kvar just nu. Kursen är under sitt 200-dagarssnitt – dåligt om det består. Bryts 728 kan 722 nås fort.",
+      "post_id": "2128909407773688234",
+      "post_url": "https://x.com/FL0WG0D/status/2128909407773688234",
+      "posted_at": "2026-12-04T17:48:50.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPX",
+      "spot": 7310.4,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [
+        7300
+      ],
+      "resistance": [
+        7375
+      ],
+      "magnet": {
+        "level": 7375,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 7295,
+          "note": "strax under 7300 – kan gå fort"
+        },
+        {
+          "level": 7270,
+          "note": "nästa svaga zon nedåt"
+        }
+      ],
+      "scenario": "SPX vid 7310 hålls uppe av 7300 enligt Flow God. Bryts den kan det gå fort mot 7270. Uppåt lockar 7375.",
+      "post_id": "2128909407773688234",
+      "post_url": "https://x.com/FL0WG0D/status/2128909407773688234",
+      "posted_at": "2026-12-04T17:48:50.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "QQQ",
+      "spot": 655.93,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [
+        653,
+        642
+      ],
+      "resistance": [
+        665,
+        670
+      ],
+      "magnet": {
+        "level": 670,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 650,
+          "note": "stor svag nivå – kan gå fort mot 642"
+        }
+      ],
+      "scenario": "QQQ har fallit 2,4 % till 656. Lite stöd vid 653; bryts 650 kan det gå fort mot 642. Uppåt lockar 665–670.",
+      "post_id": "2128909407773688234",
+      "post_url": "https://x.com/FL0WG0D/status/2128909407773688234",
+      "posted_at": "2026-12-04T17:48:50.000Z"
+    },
     {
       "type": "heatmap",
       "source": "subscriber",
