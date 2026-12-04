@@ -1,6 +1,64 @@
 {
-  "updated_at": "2026-12-04T15:38:10Z",
+  "updated_at": "2026-12-04T16:39:25Z",
   "signals": [
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPY",
+      "spot": 731.83,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [
+        730
+      ],
+      "resistance": [
+        735,
+        740
+      ],
+      "magnet": {
+        "level": 740,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 728,
+          "note": "under 730 finns lite stöd – kan gå fort"
+        }
+      ],
+      "scenario": "SPY försöker hålla 730 enligt Flow God. Håller det kan kursen studsa mot 735. Under 730 kan det gå fort mot 728.",
+      "post_id": "2128878182220648706",
+      "post_url": "https://x.com/FL0WG0D/status/2128878182220648706",
+      "posted_at": "2026-12-04T15:44:45.000Z"
+    },
+    {
+      "type": "heatmap",
+      "source": "subscriber",
+      "ticker": "SPX",
+      "spot": 7329.92,
+      "horizon": "idag",
+      "bias": "neutral",
+      "support": [
+        7300
+      ],
+      "resistance": [
+        7350,
+        7390
+      ],
+      "magnet": {
+        "level": 7400,
+        "until": "fre 4/12"
+      },
+      "trapdoor": [
+        {
+          "level": 7270,
+          "note": "under 7300 finns lite stöd – kan gå fort"
+        }
+      ],
+      "scenario": "SPX vid 7330 försöker hålla 7300. Håller det kan 7350 nås. Bryts 7300 kan det gå fort mot 7270.",
+      "post_id": "2128878182220648706",
+      "post_url": "https://x.com/FL0WG0D/status/2128878182220648706",
+      "posted_at": "2026-12-04T15:44:45.000Z"
+    },
     {
       "type": "comment",
       "source": "subscriber",
