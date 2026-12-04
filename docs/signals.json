@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-04T17:36:13+00:00",
+  "updated_at": "2026-12-04T18:36:26+00:00",
   "signals": [
+    {
+      "type": "order",
+      "level": "watch",
+      "ticker": "GMAB",
+      "direction": "up",
+      "horizon": "30 dagar",
+      "strength": "medel",
+      "move_needed_pct": 14,
+      "days": 42,
+      "line1": "Någon satsade ca 700 000 dollar på att GMAB stiger över ca 62 före 15 jan.",
+      "line2": "Aggressivt köp och kort tid, men inte ovanligt stor volym och kräver ca 14 % uppgång.",
+      "contract": "60C 15/1-27",
+      "premium_usd": 709600,
+      "vol_oi": 1.0,
+      "post_id": "2128919421133504536",
+      "post_url": "https://x.com/FL0WG0D/status/2128919421133504536",
+      "posted_at": "2026-12-04T18:28:38.000Z"
+    },
+    {
+      "type": "order",
+      "level": "watch",
+      "ticker": "SNDK",
+      "direction": "up",
+      "horizon": "30 dagar",
+      "strength": "medel",
+      "move_needed_pct": 25,
+      "days": 77,
+      "line1": "Någon satsade 10 miljoner dollar på att SNDK stiger före 19 feb 2027.",
+      "line2": "Aggressivt köp och fler stora satsningar på SNDK, men aktien måste upp ca 25 %.",
+      "contract": "115C 19/2/27",
+      "premium_usd": 10100000,
+      "vol_oi": 2.6,
+      "post_id": "2128910576843956374",
+      "post_url": "https://x.com/FL0WG0D/status/2128910576843956374",
+      "posted_at": "2026-12-04T17:53:29.000Z"
+    },
     {
       "type": "order",
       "level": "watch",
